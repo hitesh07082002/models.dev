@@ -1,0 +1,13 @@
+# Sources (2026-12-27). Docs: https://blazeinfer.ai/docs
+# - Base URL and the BLAZE_API_KEY variable: https://blazeinfer.ai/docs/quickstart
+# - Model IDs, context_length and max_output_tokens: GET https://fast.blazeinfer.ai/v1/models (needs an API key)
+# - Prices (USD per million tokens, with cached-input prices): https://blazeinfer.ai/models
+# - Reasoning fields, defaults and effort levels: https://blazeinfer.ai/docs/guides/reasoning, checked live per model on 2026-12-27
+# - Prefix caching (billed at the cached-input price): https://blazeinfer.ai/docs/guides/session-affinity
+# - Image input: https://blazeinfer.ai/docs/guides/vision
+name = "BlazeInfer"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+env = ["BLAZE_API_KEY"]
+api = "https://fast.blazeinfer.ai/v1"
+doc = "https://blazeinfer.ai/docs"

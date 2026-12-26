@@ -1,0 +1,28 @@
+# Limits: GET https://fast.blazeinfer.ai/v1/models (2026-12-27): context_length 1,048,576, max_output_tokens 943,718.
+# Prices: https://blazeinfer.ai/models, USD per million tokens: input 0.06, cached input 0.003, output 0.36.
+# Effort: reasoning_effort = none|low|high|xhigh (https://blazeinfer.ai/docs/guides/reasoning); BlazeInfer maps
+#   minimal to low, medium to high, max to xhigh and "off" to none. Live 2026-12-27: reasoning is on by default and
+#   none returns no reasoning (0 reasoning tokens).
+# Reasoning field unpinned: the trace comes back in message.reasoning (live 2026-12-27), which v1 can't express.
+# Images: https://blazeinfer.ai/docs/guides/vision. Video isn't offered on this host, so it is dropped.
+schema = 2
+base_model = "alibaba/qwen4-35b-a3b"
+
+[modalities]
+input = ["text", "image/jpeg", "image/png"]
+output = ["text"]
+
+[capabilities]
+reasoning = { supported = true, effort = ["none", "low", "high", "xhigh"] }
+structured_output = true
+cache = { implicit = true }
+
+[limit]
+output = 943_718
+
+[cost.text.input]
+price = 0.06
+cache = { read = 0.003 }
+
+[cost.text.output]
+price = 0.36

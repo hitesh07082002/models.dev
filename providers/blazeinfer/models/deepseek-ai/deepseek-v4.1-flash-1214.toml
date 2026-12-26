@@ -1,0 +1,32 @@
+# Limits: GET https://fast.blazeinfer.ai/v1/models (2026-12-27): context_length 1,048,576, max_output_tokens 943,718.
+# Prices: https://blazeinfer.ai/models, USD per million tokens: input 0.045, cached input 0.006, output 0.5.
+# Effort: reasoning_effort = none|low|high|xhigh|max (default high); BlazeInfer maps medium to high and minimal to low
+#   (https://blazeinfer.ai/docs/guides/reasoning). Live 2026-12-27: none returns no reasoning (0 reasoning tokens);
+#   chat_template_kwargs.enable_thinking=false does the same, so it isn't listed as a separate toggle.
+# Reasoning is returned in message.reasoning_content (live 2026-12-27).
+# Images: https://blazeinfer.ai/docs/guides/vision; data URIs only (image links are refused on this model).
+schema = 2
+base_model = "deepseek/deepseek-v4.1-flash-1214"
+
+[modalities]
+input = ["text", "image/jpeg", "image/png"]
+output = ["text"]
+
+[capabilities]
+reasoning = { supported = true, default = { type = "effort", value = "high" }, effort = ["none", "low", "high", "xhigh", "max"] }
+structured_output = true
+cache = { implicit = true }
+
+[limit]
+context = 1_048_576
+output = 943_718
+
+[api.chat-completions]
+compatibility = { reasoning_field = "reasoning_content" }
+
+[cost.text.input]
+price = 0.045
+cache = { read = 0.006 }
+
+[cost.text.output]
+price = 0.5

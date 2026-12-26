@@ -1,0 +1,22 @@
+# Limits: GET https://fast.blazeinfer.ai/v1/models (2026-12-27): context_length 131,072, max_output_tokens 117,964.
+# Prices: https://blazeinfer.ai/models, USD per million tokens: input 0.03, cached input 0.006, output 0.15.
+# Effort: reasoning_effort = low|medium|high (https://blazeinfer.ai/docs/guides/reasoning); BlazeInfer maps none and
+#   minimal to low, xhigh and max to high. The model always reasons: live 2026-12-27 none still returned reasoning.
+# Reasoning field unpinned: the trace comes back in message.reasoning (live 2026-12-27), which v1 can't express.
+schema = 2
+base_model = "openai/gpt-oss-120b"
+
+[capabilities]
+reasoning = { supported = true, effort = ["low", "medium", "high"] }
+structured_output = true
+cache = { implicit = true }
+
+[limit]
+output = 117_964
+
+[cost.text.input]
+price = 0.03
+cache = { read = 0.006 }
+
+[cost.text.output]
+price = 0.15

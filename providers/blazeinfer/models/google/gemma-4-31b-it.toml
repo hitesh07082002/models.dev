@@ -1,0 +1,28 @@
+# Limits: GET https://fast.blazeinfer.ai/v1/models (2026-12-27): context_length 262,144, max_output_tokens 235,929.
+# Prices: https://blazeinfer.ai/models, USD per million tokens: input 0.14, cached input 0.05, output 0.4.
+# Effort: reasoning_effort = none|low|medium|high (https://blazeinfer.ai/docs/guides/reasoning). Reasoning is off by
+#   default: live 2026-12-27 a request without reasoning_effort returned no reasoning, and low, medium and high each
+#   returned reasoning. chat_template_kwargs.enable_thinking=true also turns it on, duplicating the effort levels.
+# Reasoning field unpinned: the trace comes back in message.reasoning (live 2026-12-27), which v1 can't express.
+# Images: https://blazeinfer.ai/docs/guides/vision.
+schema = 2
+base_model = "google/gemma-4-31b-it"
+
+[modalities]
+input = ["text", "image/jpeg", "image/png"]
+output = ["text"]
+
+[capabilities]
+reasoning = { supported = true, default = { type = "effort", value = "none" }, effort = ["none", "low", "medium", "high"] }
+structured_output = true
+cache = { implicit = true }
+
+[limit]
+output = 235_929
+
+[cost.text.input]
+price = 0.14
+cache = { read = 0.05 }
+
+[cost.text.output]
+price = 0.4

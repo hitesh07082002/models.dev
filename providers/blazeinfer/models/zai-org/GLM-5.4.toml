@@ -1,0 +1,33 @@
+# Limits: GET https://fast.blazeinfer.ai/v1/models (2026-12-27): context_length 1,048,576, max_output_tokens 943,718.
+# Prices: https://blazeinfer.ai/models, USD per million tokens: input 1.4, cached input 0.26, output 4.4.
+# Effort: reasoning_effort = low|high|max (https://blazeinfer.ai/docs/guides/reasoning). Live 2026-12-27 each was
+#   accepted and changed the reasoning length. The model always reasons: reasoning_effort none is ignored and
+#   chat_template_kwargs.enable_thinking=false still returns reasoning, so there is no off switch.
+# Reasoning is returned in message.reasoning_content (live 2026-12-27).
+# Images: PNG image_url parts read correctly through the public API (30/30 known-answer images, 2026-12-27).
+#   Video and PDF aren't served on this host, so they are dropped.
+schema = 2
+base_model = "zhipuai/glm-5.4"
+
+[modalities]
+input = ["text", "image/jpeg", "image/png"]
+output = ["text"]
+
+[capabilities]
+reasoning = { supported = true, effort = ["low", "high", "max"] }
+structured_output = true
+cache = { implicit = true }
+
+[limit]
+context = 1_048_576
+output = 943_718
+
+[api.chat-completions]
+compatibility = { reasoning_field = "reasoning_content" }
+
+[cost.text.input]
+price = 1.4
+cache = { read = 0.26 }
+
+[cost.text.output]
+price = 4.4
